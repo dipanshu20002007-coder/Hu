@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Princess Day Message</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6fa 0%, #e0eaff 100%);
+      font-family: 'Segoe Script', cursive, Arial, sans-serif;
+      margin: 0; padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      background: rgba(255,255,255,0.95);
+      border-radius: 30px;
+      box-shadow: 0 5px 70px 0 #ffb0d8;
+      max-width: 550px;
+      width: 90%;
+      padding: 50px 35px 60px 35px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+    }
+    .message {
+      display: none;
+      font-size: 1.6em;
+      color: #662244;
+      word-spacing: 3px;
+      line-height: 1.5;
+      min-height: 180px;
+    }
+    .message.active {
+      display: block;
+    }
+    .decor {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .top-left { top: -50px; left: -50px; }
+    .top-right { top: -50px; right: -50px; }
+    .bottom-left { bottom: -50px; left: -50px; }
+    .bottom-right { bottom: -50px; right: -50px; }
+    .center-heart {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 150px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .click-panda {
+      position: absolute;
+      bottom: 24px;
+      right: 30px;
+      width: 90px;
+      height: 90px;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+      user-select: none;
+      z-index: 10;
+    }
+    .click-panda:hover {
+      opacity: 1;
+    }
+    .click-hint {
+      position: absolute;
+      bottom: 30px;
+      right: 130px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #bb107b;
+      font-weight: bold;
+      font-size: 1.2em;
+      user-select: none;
+      animation: pulse 2s infinite alternate;
+      z-index: 10;
+    }
+    @keyframes pulse {
+      0% { color: #bb107b; }
+      100% { color: #ff4a8d; }
+    }
+    h2 {
+      color: #ff4a8d;
+      font-size: 2.2em;
+      margin-top: 0;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px #ffa3bf;
+    }
+    .footer {
+      font-weight: 700;
+      color: #aa3366;
+      font-size: 1.3em;
+      margin-top: 34px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://img.icons8.com/fluency/96/000000/crown.png" class="decor top-left" />
+    <img src="https://img.icons8.com/fluency/96/000000/cloud-lightning.png" class="decor top-right" />
+    <img src="https://img.icons8.com/color/96/000000/clouds.png" class="decor bottom-left" />
+    <img src="https://img.icons8.com/color/96/000000/heart-with-arrow.png" class="decor bottom-right" />
+    <img src="https://img.icons8.com/color/96/000000/heart--v2.png" class="center-heart" />
+    <img src="https://img.icons8.com/emoji/96/000000/panda-emoji.png" class="click-panda" title="Click for next" onclick="nextMessage()" />
+    <div id="msg1" class="message active">
+      <h2>Happy Princess Day Bccha 👑✨</h2>
+      Jaan, aaj Princess Day hai, aur shi bolu toh tum to roz hi meri Princess ho jaaan😘
+    </div>
+    <div id="msg2" class="message">
+      vaise rah lo kuch saal meri princess uske baad bhi rhogi tb dusri Princess aa jayegi na 💋
+    </div>
+    <div id="msg3" class="message">
+      Gussa na kro tumhi dogi mereko smjhi hamari pyri si choti si girl smjhi meri wife 🤗
+    </div>
+    <div id="msg4" class="message">
+      Lekin abhi toh tum hi ho Tuamhra hukum sur aakho pe madam 🌷
+    </div>
+    <div id="msg5" class="message">
+      Bataiye madam kya chahiye apko aaj dekho try krunga easy hua toh dene ka ok jaan ap btao jo chahiye ho ❣️
+    </div>
+    <div id="msg6" class="message">
+      Love you mera bccha ❣️ mai toh hu nhi price wrince 🤣 but shadi Princess se krunga mushkil se pataya hai 💋
+    </div>
+    <div id="msg7" class="message">
+      Jokes apart smjh me nhi aa rha jaan kya likhu isme toh bhot saara I love you bhot saara meri princess jaisi gf ko 💋
+    </div>
+    <div id="msg8" class="message">
+      Love you infinite, meri jaan❣️ ummaaahhh💋
+    </div>
+    <div class="footer">I love you so much my princess ❤️</div>
+    <div class="click-hint">Click Panda 🐼 for next</div>
+  </div>
+
+  <script>
+    let current = 1;
+    const total = 8;
+    function showMessage(num) {
+      for (let i = 1; i <= total; i++) {
+        document.getElementById('msg'+i).classList.remove('active');
+      }
+      document.getElementById('msg'+num).classList.add('active');
+    }
+    function nextMessage() {
+      current++;
+      if(current > total) current = 1;
+      showMessage(current);
+    }
+  </script>
+</body>
+</html>
